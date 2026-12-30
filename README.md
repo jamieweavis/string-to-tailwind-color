@@ -91,6 +91,28 @@ const SomeComponent = ({ text }) => {
 > [!NOTE]
 > For a full list of classes compatible with colors see [https://tailwindcss.com/docs/colors#using-color-utilities](https://tailwindcss.com/docs/colors#using-color-utilities)
 
+### Safelisting classes
+
+Tailwind only generates classes it finds written out in full in your code, so it can't detect ones like `bg-${color}`. Add the classes you use to your safelist, or they won't have any styles.
+
+In Tailwind CSS v4.1 and later, use `@source inline()` in your CSS file:
+
+```css
+@import "tailwindcss";
+@source inline("bg-{red,green,blue}-{300,500,700}");
+```
+
+In Tailwind CSS v3, use `safelist` in `tailwind.config.js`:
+
+```javascript
+module.exports = {
+  safelist: [{ pattern: /^bg-(red|green|blue)-(300|500|700)$/ }],
+};
+```
+
+> [!TIP]
+> Use the `colors` and `shades` options to limit the colors, so you only need to safelist those.
+
 ## Use cases
 
 Generate a color for a tag component based on it's contents:
